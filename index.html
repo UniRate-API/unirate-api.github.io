@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniRate API — official SDKs and integrations</title>
+<meta name="description" content="Index of the official open-source client libraries and framework integrations for the UniRate currency exchange rate API: Python, JavaScript, Go, Rust, Java, Ruby, PHP and 20+ more languages.">
+<link rel="canonical" href="https://unirate-api.github.io/">
+<style>
+body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1d2330}
+h1{font-size:1.9rem;margin-bottom:.2rem}h2{margin-top:2.2rem;border-bottom:1px solid #e3e6ec;padding-bottom:.3rem}
+code,pre{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;background:#f4f6f9;border-radius:4px}
+code{padding:.1rem .3rem}pre{padding:.8rem 1rem;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:.35rem .5rem;border-bottom:1px solid #eef0f4;vertical-align:top}
+a{color:#1f5fd1}.lead{color:#4a5263;font-size:1.05rem}footer{margin-top:3rem;color:#6a7282;font-size:14px}
+</style>
+</head>
+<body>
+<h1>UniRate API SDKs</h1>
+<p class="lead">Open-source client libraries and framework integrations for the <a href="https://unirateapi.com">UniRate currency exchange rate API</a>. The API covers live exchange rates, currency conversion, the list of supported currencies and EU VAT rates on the free tier, plus historical rates and time series on paid plans.</p>
+<p>Every library here is MIT-licensed, maintained in the <a href="https://github.com/UniRate-API">UniRate-API GitHub organization</a>, and talks to the same REST endpoints described in the <a href="https://unirateapi.com/apidocs/">API documentation</a>. You need a free API key from <a href="https://unirateapi.com/register">unirateapi.com/register</a>.</p>
+
+<h2>Quick start with plain HTTP</h2>
+<pre>curl -H 'Accept: application/json' \
+  'https://api.unirateapi.com/api/convert?api_key=YOUR_KEY&amp;from=USD&amp;to=EUR&amp;amount=100'
+# {"result": "92.50"}</pre>
+<p>Send <code>Accept: application/json</code> on every request. Rates come back as strings, so parse them with a decimal type if you handle money. The machine-readable contract is the <a href="https://github.com/UniRate-API/openapi">OpenAPI 3.1 spec</a>.</p>
+<table>
+<tr><th>Endpoint</th><th>What it returns</th><th>Plan</th></tr>
+<tr><td><code>GET /api/rates</code></td><td>Current rate for one pair, or all rates for a base currency</td><td>Free</td></tr>
+<tr><td><code>GET /api/convert</code></td><td>Converted amount</td><td>Free</td></tr>
+<tr><td><code>GET /api/currencies</code></td><td>Supported currency codes</td><td>Free</td></tr>
+<tr><td><code>GET /api/vat/rates</code></td><td>EU VAT rates by country</td><td>Free</td></tr>
+<tr><td><code>GET /api/historical/rates</code>, <code>/api/historical/timeseries</code></td><td>Rates on a past date, or over a date range</td><td><a href="https://unirateapi.com/pricing">Pro</a></td></tr>
+</table>
+
+<h2>Language clients</h2>
+<table>
+<tr><th>Language</th><th>Install</th><th>Source</th></tr>
+<tr><td>Python</td><td><code>pip install unirate-api</code> (<a href="https://unirate-api-python.readthedocs.io">docs</a>)</td><td><a href="https://github.com/UniRate-API/unirate-api-python">unirate-api-python</a></td></tr>
+<tr><td>JavaScript / Node.js</td><td><code>npm install unirate-api</code></td><td><a href="https://github.com/UniRate-API/unirate-api-nodejs">unirate-api-nodejs</a></td></tr>
+<tr><td>TypeScript (Deno, Bun, Node)</td><td><code>jsr add @unirate/core</code></td><td><a href="https://github.com/UniRate-API/jsr-unirate">jsr-unirate</a></td></tr>
+<tr><td>Go</td><td><code>go get github.com/UniRate-API/unirate-api-go</code></td><td><a href="https://github.com/UniRate-API/unirate-api-go">unirate-api-go</a></td></tr>
+<tr><td>Rust</td><td><code>cargo add unirate-api</code></td><td><a href="https://github.com/UniRate-API/unirate-api-rust">unirate-api-rust</a></td></tr>
+<tr><td>Java</td><td>Maven <code>com.unirateapi:unirate-api</code></td><td><a href="https://github.com/UniRate-API/unirate-api-java">unirate-api-java</a></td></tr>
+<tr><td>Spring Boot</td><td>Maven <code>unirate-spring-boot-starter</code></td><td><a href="https://github.com/UniRate-API/unirate-spring-boot-starter">unirate-spring-boot-starter</a></td></tr>
+<tr><td>Swift</td><td>Swift Package Manager</td><td><a href="https://github.com/UniRate-API/unirate-api-swift">unirate-api-swift</a></td></tr>
+<tr><td>Dart / Flutter</td><td><code>dart pub add unirate_api</code></td><td><a href="https://github.com/UniRate-API/unirate-api-dart">unirate-api-dart</a></td></tr>
+<tr><td>Ruby</td><td>source; RubyMoney bank: <code>gem install money-unirate-api</code></td><td><a href="https://github.com/UniRate-API/unirate-api-ruby">unirate-api-ruby</a></td></tr>
+<tr><td>PHP</td><td>source</td><td><a href="https://github.com/UniRate-API/unirate-api-php">unirate-api-php</a></td></tr>
+<tr><td>Elixir</td><td>Hex <code>{:unirate_api, "~&gt; 0.1"}</code></td><td><a href="https://github.com/UniRate-API/unirate-api-elixir">unirate-api-elixir</a></td></tr>
+<tr><td>Clojure</td><td>Clojars <code>com.unirateapi/unirate-api</code></td><td><a href="https://github.com/UniRate-API/unirate-api-clojure">unirate-api-clojure</a></td></tr>
+<tr><td>R</td><td><code>install.packages("unirateapi", repos = "https://unirate-api.r-universe.dev")</code></td><td><a href="https://github.com/UniRate-API/unirate-api-r">unirate-api-r</a></td></tr>
+<tr><td>Julia</td><td>source</td><td><a href="https://github.com/UniRate-API/UniRateAPI.jl">UniRateAPI.jl</a></td></tr>
+<tr><td>Haskell</td><td>cabal</td><td><a href="https://github.com/UniRate-API/unirate-api-haskell">unirate-api-haskell</a></td></tr>
+<tr><td>Crystal</td><td>shards</td><td><a href="https://github.com/UniRate-API/unirate-api-crystal">unirate-api-crystal</a></td></tr>
+<tr><td>Nim</td><td><code>nimble install unirate_api</code></td><td><a href="https://github.com/UniRate-API/unirate-api-nim">unirate-api-nim</a></td></tr>
+<tr><td>D</td><td>dub</td><td><a href="https://github.com/UniRate-API/unirate-api-d">unirate-api-d</a></td></tr>
+<tr><td>V</td><td><code>v install UniRate-API.unirate</code></td><td><a href="https://github.com/UniRate-API/unirate-api-v">unirate-api-v</a></td></tr>
+<tr><td>Lua</td><td><code>luarocks install unirate-api</code></td><td><a href="https://github.com/UniRate-API/unirate-api-lua">unirate-api-lua</a></td></tr>
+<tr><td>Racket</td><td><code>raco pkg install unirate-api</code></td><td><a href="https://github.com/UniRate-API/unirate-api-racket">unirate-api-racket</a></td></tr>
+<tr><td>Haxe</td><td><code>haxelib install unirate-api</code></td><td><a href="https://github.com/UniRate-API/unirate-api-haxe">unirate-api-haxe</a></td></tr>
+<tr><td>Perl</td><td>source</td><td><a href="https://github.com/UniRate-API/unirate-api-perl">unirate-api-perl</a></td></tr>
+<tr><td>.NET</td><td>source</td><td><a href="https://github.com/UniRate-API/unirate-api-dotnet">unirate-api-dotnet</a></td></tr>
+</table>
+
+<h2>Web framework integrations</h2>
+<ul>
+<li><b>JavaScript:</b> <a href="https://github.com/UniRate-API/react-unirate">React</a>, <a href="https://github.com/UniRate-API/vue-unirate">Vue</a>, <a href="https://github.com/UniRate-API/svelte-unirate">Svelte</a>, <a href="https://github.com/UniRate-API/sveltekit-unirate">SvelteKit</a>, <a href="https://github.com/UniRate-API/next-unirate">Next.js</a>, <a href="https://github.com/UniRate-API/nuxt-unirate">Nuxt</a>, <a href="https://github.com/UniRate-API/remix-unirate">Remix</a>, <a href="https://github.com/UniRate-API/angular-unirate">Angular</a>, <a href="https://github.com/UniRate-API/solid-unirate">Solid</a>, <a href="https://github.com/UniRate-API/qwik-unirate">Qwik</a>, <a href="https://github.com/UniRate-API/astro-unirate">Astro</a>, <a href="https://github.com/UniRate-API/express-unirate">Express</a>, <a href="https://github.com/UniRate-API/fastify-unirate">Fastify</a>, <a href="https://github.com/UniRate-API/hono-unirate">Hono</a>, <a href="https://github.com/UniRate-API/nestjs-unirate">NestJS</a>, <a href="https://github.com/UniRate-API/trpc-unirate">tRPC</a></li>
+<li><b>Python:</b> <a href="https://github.com/UniRate-API/fastapi-unirate">FastAPI</a>, <a href="https://github.com/UniRate-API/flask-unirate">Flask</a>, <a href="https://github.com/UniRate-API/djangorestframework-unirate">Django REST Framework</a>, <a href="https://github.com/UniRate-API/wagtail-unirate">Wagtail</a>, <a href="https://github.com/UniRate-API/litestar-unirate">Litestar</a>, <a href="https://github.com/UniRate-API/streamlit-unirate">Streamlit</a></li>
+<li><b>Rust:</b> <a href="https://github.com/UniRate-API/unirate-axum">Axum</a>, <a href="https://github.com/UniRate-API/unirate-actix">Actix Web</a>, <a href="https://github.com/UniRate-API/unirate-rocket">Rocket</a> · <b>Go:</b> <a href="https://github.com/UniRate-API/unirate-go-web">Gin, Echo, Fiber</a></li>
+<li><b>Ruby / PHP:</b> <a href="https://github.com/UniRate-API/unirate-rails">Rails</a>, <a href="https://github.com/UniRate-API/sinatra-unirate">Sinatra</a>, <a href="https://github.com/UniRate-API/unirate-bundle">Symfony</a>, <a href="https://github.com/UniRate-API/slim-unirate">Slim</a>, <a href="https://github.com/UniRate-API/laravel-money-unirate">Laravel Money</a></li>
+</ul>
+
+<h2>CMS, e-commerce and static sites</h2>
+<p><a href="https://github.com/UniRate-API/unirate-currency-converter">WordPress</a> · <a href="https://github.com/UniRate-API/craft-unirate">Craft CMS</a> · <a href="https://github.com/UniRate-API/statamic-unirate">Statamic</a> · <a href="https://github.com/UniRate-API/typo3-unirate">TYPO3</a> · <a href="https://github.com/UniRate-API/drupal-unirate">Drupal</a> · <a href="https://github.com/UniRate-API/grav-unirate">Grav</a> · <a href="https://github.com/UniRate-API/UniRateCurrency">ProcessWire</a> · <a href="https://github.com/UniRate-API/sylius-unirate">Sylius</a> · <a href="https://github.com/UniRate-API/medusa-plugin-unirate">Medusa</a> · <a href="https://github.com/UniRate-API/unirate-vendure">Vendure</a> · <a href="https://github.com/UniRate-API/strapi-plugin-unirate">Strapi</a> · <a href="https://github.com/UniRate-API/payload-plugin-unirate">Payload</a> · <a href="https://github.com/UniRate-API/directus-extension-unirate">Directus</a> · <a href="https://github.com/UniRate-API/hugo-unirate">Hugo</a> · <a href="https://github.com/UniRate-API/jekyll-unirate">Jekyll</a> · <a href="https://github.com/UniRate-API/eleventy-unirate">Eleventy</a> · <a href="https://github.com/UniRate-API/gatsby-source-unirate">Gatsby</a> · <a href="https://github.com/UniRate-API/docusaurus-plugin-unirate">Docusaurus</a> · <a href="https://github.com/UniRate-API/mkdocs-unirate">MkDocs</a></p>
+
+<h2>Data pipelines</h2>
+<p><a href="https://github.com/UniRate-API/airflow-provider-unirate">Apache Airflow</a> · <a href="https://github.com/UniRate-API/dagster-unirate">Dagster</a> · <a href="https://github.com/UniRate-API/prefect-unirate">Prefect</a> · <a href="https://github.com/UniRate-API/dbt-unirate">dbt</a> · <a href="https://github.com/UniRate-API/dlt-unirate">dlt</a> · <a href="https://github.com/UniRate-API/tap-unirate">Singer / Meltano</a> · <a href="https://github.com/UniRate-API/n8n-nodes-unirate">n8n</a> · <a href="https://github.com/UniRate-API/node-red-contrib-unirate">Node-RED</a> · <a href="https://github.com/UniRate-API/unirate-exchange-rates">open exchange-rate dataset</a> (daily CSV, public domain)</p>
+
+<h2>AI agents and LLM tools</h2>
+<p><a href="https://github.com/UniRate-API/unirate-mcp">MCP server</a> (<code>npx @unirate/mcp</code>) · <a href="https://github.com/UniRate-API/langchain-unirate">LangChain</a> · <a href="https://github.com/UniRate-API/langchain-js-unirate">LangChain.js</a> · <a href="https://github.com/UniRate-API/ai-sdk-unirate">Vercel AI SDK</a> · <a href="https://github.com/UniRate-API/pydantic-ai-unirate">Pydantic AI</a> · <a href="https://github.com/UniRate-API/haystack-unirate">Haystack</a> · <a href="https://github.com/UniRate-API/dify-unirate">Dify</a> · <a href="https://github.com/UniRate-API/openwebui-unirate">Open WebUI</a></p>
+
+<h2>Tools and editors</h2>
+<p><a href="https://github.com/UniRate-API/unirate-cli">unirate CLI</a> (Homebrew, Scoop, winget, Chocolatey) · <a href="https://github.com/UniRate-API/vscode-unirate">VS Code</a> · <a href="https://github.com/UniRate-API/sublime-unirate">Sublime Text</a> · <a href="https://github.com/UniRate-API/obsidian-currency">Obsidian</a> · <a href="https://github.com/UniRate-API/unirate-webextension">Firefox extension</a> · <a href="https://github.com/UniRate-API/unirate-sheets">Google Sheets</a> · <a href="https://github.com/UniRate-API/unirate-home-assistant">Home Assistant</a> · <a href="https://github.com/UniRate-API/unirate-fx-action">GitHub Action</a> · <a href="https://github.com/UniRate-API/unirate-helm">Helm chart</a> · <a href="https://github.com/UniRate-API/cloudflare-workers-unirate">Cloudflare Workers template</a></p>
+
+<footer>Maintained by the UniRate team. API, pricing and keys: <a href="https://unirateapi.com">unirateapi.com</a>. Something missing or broken? Open an issue on the library's repository.</footer>
+</body>
+</html>
