@@ -24,7 +24,7 @@ a{color:#1f5fd1}.lead{color:#4a5263;font-size:1.05rem}footer{margin-top:3rem;col
 <pre>curl -H 'Accept: application/json' \
   'https://api.unirateapi.com/api/convert?api_key=YOUR_KEY&amp;from=USD&amp;to=EUR&amp;amount=100'
 # {"result": "92.50"}</pre>
-<p>Send <code>Accept: application/json</code> on every request. Rates come back as strings, so parse them with a decimal type if you handle money. The machine-readable contract is the <a href="https://github.com/UniRate-API/openapi">OpenAPI 3.1 spec</a>.</p>
+<p>Send <code>Accept: application/json</code> on every request. Rates come back as strings, so parse them with a decimal type if you handle money. The machine-readable contract is the <a href="https://github.com/UniRate-API/openapi">OpenAPI 3.1 spec</a>. For dependency-free snippets in Python, JavaScript, Go, Ruby, PHP and Java, see <a href="https://unirate-currency-examples.netlify.app/">currency conversion examples in 8 languages</a>.</p>
 <table>
 <tr><th>Endpoint</th><th>What it returns</th><th>Plan</th></tr>
 <tr><td><code>GET /api/rates</code></td><td>Current rate for one pair, or all rates for a base currency</td><td>Free</td></tr>
