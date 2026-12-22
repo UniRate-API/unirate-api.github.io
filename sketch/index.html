@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniRate for Sketch: convert prices in text layers</title>
+<meta name="description" content="A free Sketch plugin that converts prices in selected text layers to another currency with live exchange rates from the UniRate API.">
+<link rel="canonical" href="https://unirate-api.github.io/sketch/">
+<style>
+body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:2rem 1.2rem;color:#1d2330}
+h1{font-size:1.8rem;margin-bottom:.2rem}h2{margin-top:2rem;border-bottom:1px solid #e3e6ec;padding-bottom:.3rem}
+code{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;background:#f4f6f9;border-radius:4px;padding:.1rem .3rem}
+a{color:#1f5fd1}.lead{color:#4a5263;font-size:1.05rem}.btn{display:inline-block;background:#1f5fd1;color:#fff;padding:.55rem 1rem;border-radius:6px;text-decoration:none;font-weight:600}
+footer{margin-top:3rem;color:#6a7282;font-size:14px}
+</style>
+</head>
+<body>
+<p><a href="/">← UniRate API SDKs</a></p>
+<h1>UniRate for Sketch</h1>
+<p class="lead">Mock up a pricing page in euros, yen or pounds without a calculator. Select the text layers that hold prices, pick a target currency, and the plugin rewrites the numbers with live rates from the <a href="https://unirateapi.com">UniRate exchange rate API</a>.</p>
+<p><a class="btn" href="https://github.com/UniRate-API/sketch-unirate/releases/latest/download/UniRate.sketchplugin.zip">Download UniRate.sketchplugin.zip</a></p>
+
+<h2>Install</h2>
+<ol>
+<li>Download the zip above and unzip it.</li>
+<li>Double-click <code>UniRate.sketchplugin</code>. Sketch installs it and keeps it up to date through the plugin's appcast.</li>
+<li>Get a free API key at <a href="https://unirateapi.com/register">unirateapi.com/register</a>, then choose <b>Plugins → UniRate → Set API Key…</b> in Sketch.</li>
+</ol>
+
+<h2>Use</h2>
+<ol>
+<li>Select one or more text layers with prices such as <code>$1,299.00</code> or <code>From 49 USD/month</code>.</li>
+<li>Run <b>Plugins → UniRate → Convert Selected Prices…</b> (<code>⌃⇧U</code>).</li>
+<li>Enter the pair, e.g. <code>USD EUR</code> or <code>GBP→JPY</code>. Amounts are rewritten in place (<code>€1,214.73</code>, <code>From 45.82 EUR/month</code>) and the rest of the text is left alone. The last pair is remembered.</li>
+</ol>
+<p>The plugin is a single JavaScript file with no dependencies. One request per conversion goes to <code>api.unirateapi.com</code> with your key; nothing else leaves your Mac. Current rates and conversion are on the free plan; see <a href="https://unirateapi.com/pricing">pricing</a> for historical rates.</p>
+
+<h2>Source and support</h2>
+<p>MIT-licensed source, tests and issue tracker: <a href="https://github.com/UniRate-API/sketch-unirate">github.com/UniRate-API/sketch-unirate</a>. API reference: <a href="https://unirateapi.com/apidocs/">unirateapi.com/apidocs</a>.</p>
+<footer>UniRate API · <a href="https://unirateapi.com">unirateapi.com</a></footer>
+</body>
+</html>
